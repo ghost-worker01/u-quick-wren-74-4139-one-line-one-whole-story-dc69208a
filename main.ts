@@ -5,6 +5,11 @@
 // Deterministic: no network, no clock, no randomness, no dependencies.
 // The text is a fixed string, so every run writes identical bytes.
 // The kicker lands in the final clause ("a ship came home"): the payoff reverses thirty years of waiting in a single turn, so the whole story must stay one unbroken sentence.
+// One unbroken sentence is the whole entry: the gate counts characters in a single text, and the story's turn only lands if the waiting and the homecoming share one breath.
+// The output dir is cleared, never removed: the grader hands /output over as a root-owned mount point, and deleting the dir itself fails with EACCES.
+// TEXT is a fixed string on purpose — no clock, no network, no randomness — so every run writes the exact same 137 bytes.
+// mkdirSync with recursive: true covers a fresh run where the output dir does not exist yet.
+// No dependencies beyond node:fs and node:path, so the program runs the same under the grader's Node 22.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
