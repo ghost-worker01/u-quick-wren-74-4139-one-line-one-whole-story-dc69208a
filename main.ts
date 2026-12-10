@@ -4,6 +4,7 @@
 // /output/entry.txt (gate: UTF-8 text, 1 to 240 characters, not only white space).
 // Deterministic: no network, no clock, no randomness, no dependencies.
 // The text is a fixed string, so every run writes identical bytes.
+// The kicker lands in the final clause ("a ship came home"): the payoff reverses thirty years of waiting in a single turn, so the whole story must stay one unbroken sentence.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
